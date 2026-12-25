@@ -2,7 +2,7 @@ import type { OrnamentConfig } from '../types/experience';
 
 export const ornaments: OrnamentConfig[] = [
     { id: 'o01', title: 'Gracias por estar', color: '#B83D43', content: { type: 'text', text: 'Gracias por todos los momentos bonitos que hemos vivido. Espero seguir viviendo más contigo.' } },
-    { id: 'o02', title: 'Una sonrisa', color: '#D8AA52', content: { type: 'image', src: '/assets/images/fundidora.webp', alt: 'Una sonrisa', caption: 'La sonrisa' es mía, el motivo eres tu.' } },
+    { id: 'o02', title: 'Una sonrisa', color: '#D8AA52', content: { type: 'image', src: '/assets/images/fundidora.webp', alt: 'Una sonrisa', caption: "La sonrisa es mía, el motivo eres tu." } },
     { id: 'o03', title: 'Vamonos a seguir amandonos más', color: '#f3daa2', content: { type: 'music', source: 'spotify', url: 'https://open.spotify.com/track/6dgZY2VjqKr6gLCgvxWhRv', fallbackSrc: '/assets/audio/vamonos.mp3', coverSrc: '/assets/images/vamonos.webp', cardColor: '#6b4e13', title: 'Vamonos', artist: 'Victor Mendívil' } },
     { id: 'o04', title: 'Mi fortuna es conocerte', color: '#C77A38', content: { type: 'text', text: 'Dios bendiga el día en el que nos conocimos. Lo más bonito de mi año.' } },
     { id: 'o05', title: 'Porque nada vale sin ti', color: '#9f0007', content: { type: 'music', source: 'spotify', url: 'https://open.spotify.com/track/2Yr4uOmBLMepYXQbhOVNTO', fallbackSrc: '/assets/audio/a-vos.mp3', coverSrc: '/assets/images/a-vos.webp', cardColor: '#9f0007', title: 'A VOS', artist: 'Milo j' } },

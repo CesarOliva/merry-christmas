@@ -2,6 +2,7 @@ import { act, render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { generateOrnamentPositions } from '../utils/generateOrnamentPositions';
+import { resolveAssetUrl } from '../utils/resolveAssetUrl';
 import { validateConfig } from '../utils/validateConfig';
 import { useExperienceStore } from '../stores/experienceStore';
 import { experience } from '../config/experience';
@@ -45,6 +46,18 @@ describe('validateConfig', () => {
     it('accepts the sample config and reports duplicate IDs', () => {
         expect(validateConfig(experience)).toEqual([]);
         expect(validateConfig({ ...experience, ornaments: [experience.ornaments[0], experience.ornaments[0]] })).toContain('ID de esfera duplicado: o01');
+    });
+});
+
+describe('resolveAssetUrl', () => {
+    it('resolves public assets under a project-site base path', () => {
+        const base = document.createElement('base');
+        base.href = '/Navidad/';
+        document.head.append(base);
+
+        expect(resolveAssetUrl('/assets/images/familia.webp')).toBe(`${window.location.origin}/Navidad/assets/images/familia.webp`);
+
+        base.remove();
     });
 });
 

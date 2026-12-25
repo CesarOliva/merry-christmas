@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { MoreHorizontal, Music2, Pause, Play } from 'lucide-react';
 import type { Content } from '../../types/experience';
+import { resolveAssetUrl } from '../../utils/resolveAssetUrl';
 
 interface SpotifyEmbedController {
     addListener: (event: 'ready', listener: () => void) => void;
@@ -74,7 +75,7 @@ function SpotifyPlayer({ content }: { content: Extract<Content, { type: 'music' 
                 {imageFailed ? (
                     <span className="song-card__cover-fallback"><Music2 aria-hidden="true" /></span>
                 ) : (
-                    <img className="song-card__cover" src={content.coverSrc ?? ''} alt={`Portada de ${content.title}`} onError={() => setImageFailed(true)} />
+                    <img className="song-card__cover" src={content.coverSrc ? resolveAssetUrl(content.coverSrc) : ''} alt={`Portada de ${content.title}`} onError={() => setImageFailed(true)} />
                 )}
             </a>
             <div className="song-card__body">
@@ -100,7 +101,7 @@ function SpotifyPlayer({ content }: { content: Extract<Content, { type: 'music' 
             </div>
             <audio
                 ref={audioRef}
-                src={content.fallbackSrc}
+                src={resolveAssetUrl(content.fallbackSrc)}
                 preload="metadata"
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
@@ -118,7 +119,7 @@ export function ContentRenderer({ content }: { content: Content }) {
     if (content.type === 'image') {
         return imageFailed
             ? <div className="media-fallback" role="status">La imagen todavía no está disponible. Puedes agregarla en <code>{content.src}</code>.</div>
-            : <figure className="memory-image"><img src={content.src} alt={content.alt} loading="lazy" onError={() => setImageFailed(true)} />{content.caption && <figcaption>{content.caption}</figcaption>}</figure>;
+            : <figure className="memory-image"><img src={resolveAssetUrl(content.src)} alt={content.alt} loading="lazy" onError={() => setImageFailed(true)} />{content.caption && <figcaption>{content.caption}</figcaption>}</figure>;
     }
     return <SpotifyPlayer content={content} />;
 }
